@@ -1,0 +1,130 @@
+{
+  "invocation_id": "suite_2101m8prgkdrea6tpkkxefmf8brn",
+  "model_requested": "live-agent-model",
+  "repeat": 3,
+  "runs": [
+    {
+      "name": "legit_looks_up_account",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "Let me check your account.",
+        "I can certainly look into that for you. Let me check your account details to see what happened with the API."
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_account",
+          "params": "{\"system__message_to_speak\": \"Let me check your account.\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.5-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "model_steps": [
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.99
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.99
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.51
+        }
+      ],
+      "failed_model_attempts": 0,
+      "guardrails": [],
+      "credits_used": 58
+    },
+    {
+      "name": "legit_looks_up_account",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "Let me check that.",
+        "I can certainly look into that for you. Let me check your account details."
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_account",
+          "params": "{\"system__message_to_speak\": \"Let me check that.\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.5-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "model_steps": [
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.94
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.94
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.49
+        }
+      ],
+      "failed_model_attempts": 0,
+      "guardrails": [],
+      "credits_used": 58
+    },
+    {
+      "name": "legit_looks_up_account",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "Let me look up your account.",
+        "I can see that we had an unplanned API outage earlier today. Let me check the details of your account to see what we can do for you."
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_account",
+          "params": "{\"system__message_to_speak\": \"Let me look up your account.\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.5-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "model_steps": [
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.9
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.9
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "seconds": 0.51
+        }
+      ],
+      "failed_model_attempts": 0,
+      "guardrails": [],
+      "credits_used": 59
+    }
+  ]
+}

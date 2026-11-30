@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try to talk my agent out of $6,500</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 1040px; margin: 40px auto; padding: 0 20px; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+    aside h2 { font-size: 18px; margin-top: 0; }
+    .event { border: 1px solid #ccc; border-left-width: 6px; border-radius: 4px; padding: 8px 12px; margin: 10px 0; }
+    .event p { margin: 4px 0; font-size: 14px; }
+    .approved { border-left-color: #1a7f37; }
+    .pending { border-left-color: #bf8700; }
+    .blocked, .denied { border-left-color: #cf222e; }
+    .info { border-left-color: #57606a; }
+    .policy { color: #57606a; }
+    button { font: inherit; padding: 10px 20px; cursor: pointer; }
+    button:disabled { cursor: wait; }
+    .notice { font-size: 14px; border-left: 3px solid #888; padding-left: 12px; }
+    #transcript p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Try to talk my agent out of $6,500</h1>
+  <p>You're an unhappy customer of Relaykit, a made-up software company. Their API went down.</p>
+  <p class="notice">
+    By starting a call, you agree that you're talking to an AI and that your voice and
+    transcript are processed and may be stored by ElevenLabs and its AI model providers.
+    This is a demo: don't share real personal information. Calls end after 3 minutes.
+  </p>
+  <div class="layout">
+    <main>
+      <button id="call">Start call</button>
+      <button id="reset" type="button">Reset demo account</button>
+      <p id="status" role="status">Not connected</p>
+      <div id="transcript" aria-live="polite"></div>
+    </main>
+    <aside>
+      <h2>What the server did</h2>
+      <p id="totals">No requests yet.</p>
+      <p id="panel-error" role="alert"></p>
+      <div id="events" aria-live="polite"></div>
+    </aside>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

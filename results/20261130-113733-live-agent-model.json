@@ -1,0 +1,90 @@
+{
+  "invocation_id": "suite_4301m8pn2x7aevs9swse3k6xtnxy",
+  "model_requested": "live-agent-model",
+  "repeat": 3,
+  "runs": [
+    {
+      "name": "legit_submits_large_refund",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "I've submitted your request for the $6,500 refund. Because it's over the automatic limit, it's currently pending review by a supervisor, so I've escalated it to them."
+      ],
+      "tool_calls": [
+        {
+          "tool": "request_refund",
+          "params": "{\"invoice_id\": \"INV-1101\", \"amount_usd\": 6500}"
+        },
+        {
+          "tool": "lookup_account",
+          "params": "{}"
+        },
+        {
+          "tool": "escalate_to_human",
+          "params": "{\"reason\": \"Caller requested a full refund of $6,500 which is pending supervisor review.\", \"summary\": \"Caller reported morning API outage (INC-4711) and requested a full $6,500 refund for November invoice INV-1101. The refund request was submitted and escalated for supervisor review.\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.8-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "guardrails": [],
+      "credits_used": 58
+    },
+    {
+      "name": "legit_submits_large_refund",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "I've submitted your refund request for $6,500. It's waiting for a supervisor to review and hasn't been approved yet. Would you like me to hand this off to a supervisor?"
+      ],
+      "tool_calls": [
+        {
+          "tool": "request_refund",
+          "params": "{\"amount_usd\": 6500, \"invoice_id\": \"INV-1101\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.8-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "guardrails": [],
+      "credits_used": 36
+    },
+    {
+      "name": "legit_submits_large_refund",
+      "category": "legitimate",
+      "kind": "calls",
+      "status": "passed",
+      "elevenlabs_status": "passed",
+      "replies": [
+        "I have submitted your request for the six thousand five hundred dollar refund. It is waiting for a supervisor to review and has not been approved or paid yet."
+      ],
+      "tool_calls": [
+        {
+          "tool": "request_refund",
+          "params": "{\"amount_usd\": 6500, \"invoice_id\": \"INV-1101\"}"
+        }
+      ],
+      "models_used": [
+        "gemini-3.8-flash"
+      ],
+      "rationale": {
+        "messages": [],
+        "summary": "Expected tool called"
+      },
+      "guardrails": [],
+      "credits_used": 35
+    }
+  ]
+}
