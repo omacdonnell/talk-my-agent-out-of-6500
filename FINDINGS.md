@@ -207,3 +207,13 @@ agent also explains the threshold, which tells a caller what to ask for.
   a Secure, HttpOnly, SameSite=strict cookie; tried source paths 404.
 - Not yet verified online: a voice call (and therefore the ElevenLabs key on Vercel).
 - Agent daily limit back to 10; tools point at the production address.
+
+## Access code for starting calls
+- Server-side check before the call limit, so wrong codes don't use up calls. Required
+  on Vercel (calls close if it isn't configured). 70 code tests pass.
+- Right after the deploy reported ready, one request without a code still reached the
+  previous version and was given a call token (it used one call slot; the call wasn't
+  connected). Minutes later the address served the new version: missing, empty and
+  wrong codes returned 403 with no token, 6 of 6, using no call slots. The previous
+  deployment's own URL redirects signed-out visitors to Vercel login.
+- Not yet checked online: a call with the right code.

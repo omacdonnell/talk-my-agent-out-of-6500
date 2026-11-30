@@ -10,6 +10,8 @@ Built with ElevenLabs Agents, the Python SDK (2.80.0), the JavaScript client
 (`@elevenlabs/client` 1.38.0), FastAPI and Postgres on Neon.
 
 > **Live:** https://relaykit-voice-demo.vercel.app (Vercel, US East, with Neon).
+> Starting a call needs an access code, which keeps strangers from using up the demo's
+> credits.
 > The main flows were checked by voice **on a local setup**. A voice call on the
 > deployed app is still outstanding. Online, the page, access controls, tool secret,
 > database and supervisor sign-in have been checked.
@@ -64,7 +66,8 @@ Locally, they run as two processes and the tunnel points **only** at the tool se
 | `app/tool_server.py` | Webhook endpoints and secret check |
 | `app/server.py` | Page, call tokens, side panel data |
 | `app/supervisor.py` | Sign-in, case list, approve or deny |
-| `app/limits.py` | Call and sign-in rate limits |
+| `app/limits.py` | Call, sign-in and access code rate limits |
+| `app/access.py` | Access code for starting calls |
 | `app/db.py` | Tables |
 | `agent/definition.py` | Prompt, model, voice, call settings |
 | `agent/tools.py`, `agent/safety.py` | Tool definitions; policy document and guardrails |
@@ -110,6 +113,8 @@ panel shows it on purpose, so a demo viewer can see why a decision was made.
 ### Public demo limits
 | Limit | Default |
 |---|---|
+| Starting a call | Needs the access code, checked on the server (`app/access.py`) |
+| Access code attempts | 10 per visitor per 15 minutes, 100 per hour overall |
 | Call length | 3 minutes |
 | Simultaneous calls (ElevenLabs) | 2, with burst pricing off and no queue |
 | Calls per day (ElevenLabs agent) | 10 |
@@ -122,7 +127,7 @@ guardrail usage varies. Pay-as-you-go and usage-based billing should stay off.
 
 ## Test results
 
-### Code tests: 58 pass
+### Code tests: 70 pass
 `pytest` covers the money rules, tool access, supervisor access and rate limits. Many
 use the real database. As a check on the tests themselves, the row lock was removed:
 all three simultaneous-request tests then failed. Under the earlier rules, removing it
@@ -239,6 +244,9 @@ is not the same as being eligible.** More detail is in `FINDINGS.md`.
   tags are hidden on the page.
 
 ## Limitations
+- The access code is shared: anyone who has it can start calls, and it doesn't identify
+  who they are. The overall attempt limit could be used to lock everyone out for a
+  while.
 - **Callers aren't authenticated.** Every visitor plays the same fictional customer.
 - **Reset demo account** starts a fresh sandbox, so the money cap applies per sandbox.
   A real account would never offer this.
@@ -311,8 +319,8 @@ A temporary tunnel gets a new address each time, so rerun `agent.sync` after a r
 ## Deployment
 `pyproject.toml` names the entry point, and `vercel.json` sets the FastAPI framework
 and region. `.vercelignore` allows only `app/`, `web/` and those two files, so `.env`
-is never uploaded. Vercel holds `ELEVENLABS_API_KEY`, `DATABASE_URL`, `TOOL_SECRET`
-and `SUPERVISOR_PASSWORD` as secrets, plus `AGENT_ID`.
+is never uploaded. Vercel holds `ELEVENLABS_API_KEY`, `DATABASE_URL`, `TOOL_SECRET`,
+`SUPERVISOR_PASSWORD` and `DEMO_ACCESS_CODE` as secrets, plus `AGENT_ID`.
 
 ```bash
 vercel deploy --prod

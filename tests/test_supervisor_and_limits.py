@@ -141,5 +141,6 @@ def test_simultaneous_requests_cannot_beat_the_rate_limit(bucket):
 
 
 def test_call_endpoint_refuses_when_over_limit(web, monkeypatch):
+    monkeypatch.setenv("DEMO_ACCESS_CODE", "")
     monkeypatch.setattr(limits, "take", lambda *args: False)
     assert web.post("/api/call-token", headers=HEADERS).status_code == 429

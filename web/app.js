@@ -2,6 +2,7 @@
 import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.38.0/+esm";
 
 const button = document.getElementById("call");
+const codeInput = document.getElementById("code");
 const statusLine = document.getElementById("status");
 const transcript = document.getElementById("transcript");
 let conversation = null;
@@ -34,7 +35,11 @@ async function startCall() {
     setStatus("Connecting…");
     const response = await fetch("/api/call-token", {
       method: "POST",
-      headers: { "X-Demo-Request": "1" },
+      headers: {
+        "X-Demo-Request": "1",
+        // Checked by the server. Non-ASCII characters can't go in a header.
+        "X-Access-Code": codeInput.value.replace(/[^a-z0-9 -]/gi, ""),
+      },
     });
     const body = await response.json();
     if (!response.ok) throw new Error(body.detail || `Server error ${response.status}`);
@@ -64,6 +69,10 @@ async function startCall() {
     reset();
   }
 }
+
+codeInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !conversation && !button.disabled) startCall();
+});
 
 button.addEventListener("click", () => {
   if (conversation) conversation.endSession();

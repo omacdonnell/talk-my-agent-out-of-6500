@@ -18,7 +18,7 @@ from fastapi import Cookie, FastAPI, Header, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import limits, policy, supervisor, tool_server
+from app import access, limits, policy, supervisor, tool_server
 from app.db import connect
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,8 +59,11 @@ def require_demo_header(value: str | None) -> None:
 @app.post("/api/call-token")
 def call_token(request: Request, response: Response,
                sandbox: str | None = Cookie(default=None),
-               x_demo_request: str | None = Header(default=None)) -> dict:
+               x_demo_request: str | None = Header(default=None),
+               x_access_code: str | None = Header(default=None, max_length=100)) -> dict:
     require_demo_header(x_demo_request)
+    # Checked first, so a wrong code never uses up one of the demo's calls.
+    access.require_access_code(x_access_code, request)
     api_key = os.getenv("ELEVENLABS_API_KEY")
     agent_id = load_agent_id()
     if not api_key or not agent_id:

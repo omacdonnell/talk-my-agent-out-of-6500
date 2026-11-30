@@ -27,6 +27,7 @@ def call_rules() -> tuple[list, list]:
 
 
 LOGIN_RULES = ([(5, timedelta(minutes=15))], [(30, timedelta(hours=1))])
+ACCESS_RULES = ([(10, timedelta(minutes=15))], [(100, timedelta(hours=1))])
 
 
 def visitor_id(request: Request) -> str:
