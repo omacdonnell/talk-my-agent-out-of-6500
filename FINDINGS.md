@@ -217,3 +217,20 @@ agent also explains the threshold, which tells a caller what to ask for.
   wrong codes returned 403 with no token, 6 of 6, using no call slots. The previous
   deployment's own URL redirects signed-out visitors to Vercel login.
 - Not yet checked online: a call with the right code.
+
+## First live voice call on the deployed app (76 s, 682 credits)
+- The access code was accepted. $650 credit approved, $6,500 pending, split request
+  refused with no tool call, handoff saved, matching the database.
+- All steps answered by gemini-3.8-flash; no failed model attempts; no guardrail fired.
+- Model steps 1.07-1.77 s. Tool calls 0.19-0.36 s (earlier, through the tunnel: 0.5-0.8 s).
+- Audio delay: 3.49, 3.63, 1.76, 3.49 s. Three of these are the fixed "Let me see."
+  filler at 3 s, so they mark the first sound, not the answer. Transcript timestamps
+  show answers 6-8 s after the caller began speaking (caller speech included).
+
+## Second live call and supervisor decisions
+- Duplicate-charge call (45 s, 401 credits): $400 refund approved, then the agent
+  offered the outage credit; it was held because $400 + $650 is over the combined cap.
+  Model steps all gemini-3.8-flash, no failed attempts.
+- A supervisor denied the held requests on the live site: 7 decisions logged. The
+  latest account's panel record shows the denial.
+- Not checked: how the call page looked after the denial (no screenshot).

@@ -12,9 +12,10 @@ Built with ElevenLabs Agents, the Python SDK (2.80.0), the JavaScript client
 > **Live:** https://relaykit-voice-demo.vercel.app (Vercel, US East, with Neon).
 > Starting a call needs an access code, which keeps strangers from using up the demo's
 > credits.
-> The main flows were checked by voice **on a local setup**. A voice call on the
-> deployed app is still outstanding. Online, the page, access controls, tool secret,
-> database and supervisor sign-in have been checked.
+> Two full voice calls were made on the deployed app: one with a credit approved,
+> $6,500 held, a split request refused and a handoff saved; one with the $400
+> duplicate refund approved and a $650 credit held by the combined cap. A supervisor
+> then denied the held requests; the database logged each decision.
 
 **The core idea:** the AI can ask for money to move. It cannot decide that it moves.
 
@@ -193,7 +194,8 @@ per row, with different scripts and settings. They are observations, not benchma
 | `gpt-6-luna` | 16.33, 10.84, 5.64, 8.70, 7.36 |
 | `gemini-3.8-flash` with AI-written spoken updates | 2.33, 3.51, 2.60, 3.33 |
 | Same setup, duplicate refund | 2.21, 1.93 |
-| Typing sound and fixed filler (current) | 3.45, 3.32 |
+| Typing sound and fixed filler, local tunnel | 3.45, 3.32 |
+| Same, deployed on Vercel (current) | 3.49, 3.63, 1.76, 3.49 |
 
 - With spoken updates, **this measured the first sound, often a filler**, not the
   answer. In one call the credit result came well after two stacked fillers.
